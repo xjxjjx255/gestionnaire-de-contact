@@ -120,6 +120,44 @@ const AjouterUnContact = () =>{
 
     }
 }
+const Statistiques = () => {
+
+    // Nombre total de contacts
+    console.log("Nombre total de contacts : " + contacts.length);
+
+    // Calcul de l'âge moyen
+    let somme = 0;
+
+    for (let i = 0; i < contact.length; i++) {
+        somme += contact[i].age;
+    }
+
+    let moyenne = somme / contact.length;
+
+    console.log("Age moyen : " + moyenne);
+
+    // Contact le plus âgé
+    let plusAge = contact[0];
+
+    for (let i = 1; i < contact.length; i++) {
+        if (contact[i].age > plusAge.age) {
+            plusAge = contact[i];
+        }
+    }
+
+    console.log("Contact le plus âgé : " + plusAge.nom);
+
+    // Contact le plus jeune
+    let plusJeune = contact[0];
+
+    for (let i = 1; i < contact.length; i++) {
+        if (contact[i].age < plusJeune.age) {
+            plusJeune = contact[i];
+        }
+    }
+
+    console.log("Contact le plus jeune : " + plusJeune.nom);
+}
 console.log("MON GESTIONNAIRE DE CONTACTS")
 console.log("==================================================")
 
@@ -163,8 +201,10 @@ do{
             SupprimerContact()
             break
         case 8 :
+            Statistiques()
             break
         case 9 :
+            console.log("au revoir")
             break
         default:
             console.log("votre saissie n existe pas")
